@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GCash Instant Payment</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <div class="phone-frame">
+        <div class="app-screen">
+          <header class="nav-bar">
+            <button
+              type="button"
+              class="icon-button flow-back disabled"
+              aria-label="Go back"
+              aria-disabled="true"
+            >
+              <span>&lsaquo;</span>
+            </button>
+            <span class="nav-title">GCash Groups</span>
+            <button class="icon-button menu-button" aria-label="Open menu">
+              <span class="menu-dots"></span>
+            </button>
+          </header>
+
+          <div class="flow-screen active" id="instant-choice">
+            <p class="eyebrow">Instant Payment</p>
+            <h1>What do you want to do?</h1>
+            <p class="subtext">Family Expenses</p>
+
+            <div class="choice-stack">
+              <button
+                class="choice-card"
+                data-next="send-select"
+                aria-label="Send money to group members"
+              >
+                <span class="title">Send Money</span>
+                <span class="caption">Pay group members</span>
+              </button>
+              <button class="choice-card">
+                <span class="title">Request Money</span>
+                <span class="caption">Collect from members</span>
+              </button>
+            </div>
+
+            <div class="info-card">
+              <strong>Instant Payment • Quick GCash transfers</strong>
+              <span
+                >Send money instantly to group members without creating an
+                expense.</span
+              >
+            </div>
+
+            <button class="primary-button full" data-next="send-select">
+              Continue
+            </button>
+          </div>
+
+          <div class="flow-screen" id="send-select">
+            <section class="flow-header">
+              <p class="eyebrow">Send Money</p>
+              <h1>Send to</h1>
+              <p class="subtext">Family Expenses</p>
+            </section>
+            <div class="list-card">
+              <div class="list-card__heading">
+                <span>Send to</span>
+                <button class="link-button select-all" type="button">
+                  Select All
+                </button>
+              </div>
+              <div class="recipient-list">
+                <button class="recipient-row selected" type="button" data-member="you">
+                  <span class="avatar">Y</span>
+                  <span>
+                    <strong>You</strong>
+                    <small>0917 456 7821</small>
+                  </span>
+                </button>
+                <button class="recipient-row" type="button" data-member="juan">
+                  <span class="avatar">J</span>
+                  <span>
+                    <strong>Juan</strong>
+                    <small>0927 103 5498</small>
+                  </span>
+                </button>
+                <button class="recipient-row" type="button" data-member="maria">
+                  <span class="avatar">M</span>
+                  <span>
+                    <strong>Maria</strong>
+                    <small>0956 822 0011</small>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <button class="primary-button full" data-next="send-form">
+              Continue
+            </button>
+          </div>
+
+          <div class="flow-screen" id="send-form">
+            <section class="flow-header">
+              <p class="eyebrow">Send Money</p>
+              <h1>Send to</h1>
+              <p class="subtext">Family Expenses</p>
+            </section>
+
+            <div class="list-card">
+              <div class="list-card__heading">
+                <span>Send to</span>
+                <button class="link-button select-all" type="button">
+                  Select All
+                </button>
+              </div>
+              <div class="recipient-list">
+                <button class="recipient-row selected" type="button" data-member="you">
+                  <span class="avatar">Y</span>
+                  <span>
+                    <strong>You</strong>
+                    <small>0917 456 7821</small>
+                  </span>
+                </button>
+                <button class="recipient-row" type="button" data-member="juan">
+                  <span class="avatar">J</span>
+                  <span>
+                    <strong>Juan</strong>
+                    <small>0927 103 5498</small>
+                  </span>
+                </button>
+                <button class="recipient-row" type="button" data-member="maria">
+                  <span class="avatar">M</span>
+                  <span>
+                    <strong>Maria</strong>
+                    <small>0956 822 0011</small>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <label class="field-label" for="totalAmount">Total amount to send</label>
+            <div class="input-wrapper">
+              <span class="prefix">₱</span>
+              <input
+                type="number"
+                id="totalAmount"
+                placeholder="0.00"
+                min="0"
+                step="0.01"
+                value="50"
+              />
+            </div>
+
+            <div class="quick-amounts">
+              <span class="field-label">Quick amounts</span>
+              <div class="quick-amounts__buttons">
+                <button type="button" data-amount="50">₱ 50</button>
+                <button type="button" data-amount="100">₱ 100</button>
+                <button type="button" data-amount="200">₱ 200</button>
+                <button type="button" data-amount="500">₱ 500</button>
+                <button type="button" data-amount="1000">₱ 1000</button>
+              </div>
+            </div>
+
+            <label class="field-label" for="noteField">Add a note (optional)</label>
+            <textarea
+              id="noteField"
+              rows="3"
+              placeholder="e.g., Jollibee lunch"
+            ></textarea>
+
+            <button class="primary-button full" data-next="send-summary">
+              Continue
+            </button>
+          </div>
+
+          <div class="flow-screen" id="send-summary">
+            <section class="payment-summary-card">
+              <div class="payment-summary-icon-pair">
+                <span class="currency-pill">₱</span>
+                <span class="currency-pill secondary">3</span>
+              </div>
+              <div class="payment-summary-row">
+                <span>GCash</span>
+                <strong>1,655.00</strong>
+              </div>
+              <div class="payment-summary-row">
+                <span>Your about to send</span>
+                <strong>Amount</strong>
+              </div>
+              <div class="payment-summary-row highlight">
+                <span>Total Amount to Pay</span>
+                <strong data-summary-total>₱ 50.00</strong>
+              </div>
+              <div class="payment-summary-row">
+                <span>Per Person</span>
+                <strong data-summary-per-person>₱ 16.667</strong>
+              </div>
+            </section>
+
+            <div class="list-card compact">
+              <div class="list-card__heading">
+                <span>Recipients (3)</span>
+              </div>
+              <div class="recipient-list">
+                <div class="recipient-row static">
+                  <span class="avatar">Y</span>
+                  <span>
+                    <strong>You</strong>
+                    <small>0917 456 7821</small>
+                  </span>
+                </div>
+                <div class="recipient-row static">
+                  <span class="avatar">J</span>
+                  <span>
+                    <strong>Juan</strong>
+                    <small>0927 103 5498</small>
+                  </span>
+                </div>
+                <div class="recipient-row static">
+                  <span class="avatar">M</span>
+                  <span>
+                    <strong>Maria</strong>
+                    <small>0956 822 0011</small>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="warning-card">
+              <strong>Payment</strong>
+              <span
+                >Money will be sent from your GCash wallet. Check your
+                balance.</span
+              >
+            </div>
+
+            <button class="primary-button full emphasis" id="sendButton">
+              Send ₱50.00
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="instant.js"></script>
+  </body>
+</html>
+

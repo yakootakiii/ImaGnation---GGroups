@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GCash Groups Mockup</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <div class="phone-frame">
+        <div class="app-screen">
+          <header class="nav-bar">
+            <button
+              type="button"
+              class="icon-button back-button disabled"
+              aria-label="Go back"
+              aria-disabled="true"
+            >
+              <span>&lsaquo;</span>
+            </button>
+            <span class="nav-title">GCash Groups</span>
+            <button class="icon-button menu-button" aria-label="Open menu">
+              <span class="menu-dots"></span>
+            </button>
+          </header>
+
+          <div class="screen" id="overview-screen">
+            <section class="summary-cards">
+              <article class="summary-card">
+                <div class="summary-label">Active Groups</div>
+                <div class="summary-value">1</div>
+                <button class="pill-button" id="create-group-cta">
+                  + Create Group
+                </button>
+              </article>
+              <article class="summary-card">
+                <div class="summary-label">This Month</div>
+                <div class="summary-value currency">₱ 8,000.00</div>
+              </article>
+            </section>
+
+            <section class="section-heading">
+              <h2>Your Groups</h2>
+              <button class="notif-bell" aria-label="Notifications">
+                <span class="bell"></span>
+                <span class="notif-dot"></span>
+              </button>
+            </section>
+
+            <section class="section-heading secondary">
+              <h2>Long-term Group</h2>
+            </section>
+
+            <article
+              class="group-card primary"
+              data-screen-target="details-screen"
+              role="button"
+              tabindex="0"
+              aria-controls="details-screen"
+              aria-label="View Family Expenses details"
+            >
+              <div class="group-card__header">
+                <div>
+                  <h3>Family Expenses</h3>
+                  <p class="subtext">Boracay Summer Trip</p>
+                  <div class="member-dots">
+                    <span></span><span></span><span></span>
+                    <span class="member-count">4 members</span>
+                  </div>
+                </div>
+                <div class="group-icon"></div>
+              </div>
+              <div class="group-card__body">
+                <div class="label">Total Balance</div>
+                <div class="total-value">₱ 40,000.00</div>
+              </div>
+            </article>
+
+            <section class="section-heading secondary">
+              <h2>Short-term Group</h2>
+            </section>
+
+            <article class="group-card neutral">
+              <div class="group-card__header">
+                <div>
+                  <h3>Van Rental</h3>
+                  <div class="tag">Transportation</div>
+                  <p class="subtext">Paid by Juan Cruz</p>
+                </div>
+                <div class="amount-block">
+                  <div class="amount">₱ 8,000.00</div>
+                  <div class="date">Nov 3, 2025</div>
+                </div>
+              </div>
+              <div class="group-card__body split">
+                <div>
+                  <div class="label">Your share</div>
+                  <div class="share-value">₱200.00</div>
+                </div>
+                <button
+                  class="settle-button"
+                  data-settle-amount="200.00"
+                  data-settle-payer="Juan Cruz"
+                  data-settle-payer-phone="0927 103 5498"
+                  data-settle-payer-initial="J"
+                >
+                  + Settle up
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="screen" id="details-screen" aria-hidden="true">
+            <section class="hero-card">
+              <div class="hero-header">
+                <div>
+                  <h1>Family Expenses</h1>
+                  <p>Shared expenses</p>
+                </div>
+                <div class="hero-icon"></div>
+              </div>
+              <div class="hero-balance">
+                <div>
+                  <p class="label">Total Group Expenses</p>
+                  <p class="total-value">₱ 40,000.00</p>
+                </div>
+                <div>
+                  <p class="label">Your share</p>
+                  <p class="currency blue">₱ 8,000.00</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="budget-card">
+              <div class="budget-header">
+                <span class="budget-title">Monthly Budget</span>
+                <span class="budget-amount">₱ 12,000 / ₱ 40,000</span>
+              </div>
+              <div class="budget-progress">
+                <div class="budget-progress-bar">
+                  <div class="budget-progress-fill" style="width: 30%"></div>
+                </div>
+              </div>
+            </section>
+
+            <div class="tabs">
+              <button class="tab active" data-tab="expenses">Expenses</button>
+              <button class="tab" data-tab="members">Members</button>
+            </div>
+
+            <div class="tab-content" id="expenses-tab">
+              <article class="group-card neutral">
+                <div class="group-card__header">
+                  <div>
+                    <h3>Rent Bill</h3>
+                    <div class="tag">Utilities</div>
+                    <p class="subtext">Paid by Juan Cruz</p>
+                  </div>
+                  <div class="amount-block">
+                    <div class="amount">₱ 8,000.00</div>
+                    <div class="date">Nov 3, 2025</div>
+                  </div>
+                </div>
+                <div class="group-card__body split">
+                  <div>
+                    <div class="label">Your share</div>
+                    <div class="share-value">₱200.00</div>
+                  </div>
+                  <button
+                    class="settle-button"
+                    data-settle-amount="200.00"
+                    data-settle-payer="Juan Cruz"
+                    data-settle-payer-phone="0927 103 5498"
+                    data-settle-payer-initial="J"
+                  >
+                    + Settle up
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <div class="tab-content" id="members-tab" style="display: none;">
+              <div class="members-balance-list">
+                <div class="member-balance-card">
+                  <div class="avatar">Y</div>
+                  <div class="member-info">
+                    <p class="name">You</p>
+                    <p class="number">0917 456 7821</p>
+                  </div>
+                  <div class="member-balance positive">+₱8,000.00</div>
+                </div>
+                <div class="member-balance-card">
+                  <div class="avatar">J</div>
+                  <div class="member-info">
+                    <p class="name">Juan</p>
+                    <p class="number">0927 103 5498</p>
+                  </div>
+                  <div class="member-balance positive">+₱8,000.00</div>
+                </div>
+                <div class="member-balance-card">
+                  <div class="avatar">M</div>
+                  <div class="member-info">
+                    <p class="name">Maria</p>
+                    <p class="number">0939 885 2046</p>
+                  </div>
+                  <div class="member-balance-block">
+                    <div class="member-balance negative">-₱8,000.00</div>
+                    <button
+                      class="settle-button"
+                      data-settle-amount="8000.00"
+                      data-settle-payer="Maria"
+                      data-settle-payer-phone="0939 885 2046"
+                      data-settle-payer-initial="M"
+                    >
+                      + Settle up
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <button class="outline-button" id="add-expense-cta">
+                Add Expense
+              </button>
+              <button class="primary-button" id="instant-payment-cta">
+                Instant Payment
+              </button>
+            </div>
+          </div>
+
+          <div class="screen" id="instant-payment-screen" aria-hidden="true">
+            <section class="instant-header">
+              <h1>Instant Payment</h1>
+              <p>Family Expenses</p>
+            </section>
+
+            <div class="instant-card">
+              <p class="label">What do you want to do?</p>
+              <button
+                class="instant-option active"
+                data-flow="instant-send-screen"
+              >
+                <span class="option-title">Send Money</span>
+                <span class="option-subtitle">Pay group members</span>
+              </button>
+              <button class="instant-option" data-flow="instant-request-screen">
+                <span class="option-title">Request Money</span>
+                <span class="option-subtitle">Collect from members</span>
+              </button>
+            </div>
+
+            <div class="info-banner highlight">
+              <strong>Instant Payment • Quick GCash transfers</strong>
+              <p>
+                Send money instantly to group members without creating an
+                expense.
+              </p>
+            </div>
+
+            <button
+              class="primary-button full-width"
+              data-action="instant-continue"
+            >
+              Continue
+            </button>
+          </div>
+
+          <div class="screen" id="instant-send-screen" aria-hidden="true">
+            <section class="instant-header">
+              <h1>Send Money</h1>
+              <p>Family Expenses</p>
+            </section>
+
+            <div class="send-section">
+              <div class="section-heading">
+                <h2>Send to</h2>
+                <button class="pill-button light">Select All</button>
+              </div>
+              <div class="recipient-list">
+                <div class="recipient-card active">
+                  <div class="avatar">Y</div>
+                  <div>
+                    <p class="name">You</p>
+                    <p class="number">0917 456 7821</p>
+                  </div>
+                </div>
+                <div class="recipient-card active">
+                  <div class="avatar">J</div>
+                  <div>
+                    <p class="name">Juan</p>
+                    <p class="number">0927 103 5498</p>
+                  </div>
+                </div>
+                <div class="recipient-card">
+                  <div class="avatar">M</div>
+                  <div>
+                    <p class="name">Maria</p>
+                    <p class="number">0945 332 1076</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="label" for="send-amount">Total amount to send</label>
+              <div class="amount-input">
+                <span>₱</span>
+                <input type="number" id="send-amount" placeholder="0.00" />
+              </div>
+              <p class="label subtle">Quick amounts</p>
+              <div class="instant-quick-amounts">
+                <button class="quick-btn" data-amount="50">₱ 50</button>
+                <button class="quick-btn" data-amount="100">₱ 100</button>
+                <button class="quick-btn" data-amount="200">₱ 200</button>
+                <button class="quick-btn" data-amount="500">₱ 500</button>
+                <button class="quick-btn" data-amount="1000">₱ 1000</button>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="label" for="send-note">Add a note (optional)</label>
+              <textarea
+                id="send-note"
+                placeholder="e.g., Jollibee lunch"
+              ></textarea>
+            </div>
+
+            <button
+              class="primary-button full-width"
+              data-action="send-money-continue"
+            >
+              Continue
+            </button>
+          </div>
+
+          <div class="screen" id="instant-summary-screen" aria-hidden="true">
+            <section class="instant-header">
+              <h1>Send Money</h1>
+              <p>Family Expenses</p>
+            </section>
+
+            <div class="instant-summary-card">
+              <div class="summary-icon">
+                <span class="peso">₱</span>
+                <span class="count">3</span>
+              </div>
+              <div class="summary-details">
+                <div class="summary-row">
+                  <span>GCash</span>
+                  <strong>1,655.00</strong>
+                </div>
+                <div class="summary-row split">
+                  <span>Your about to send</span>
+                  <div>
+                    <span>Amount</span>
+                    <strong>50.00</strong>
+                  </div>
+                </div>
+                <div class="summary-row total">
+                  <div>
+                    <p>Total Amount to Pay</p>
+                    <p>Per Person</p>
+                  </div>
+                  <div>
+                    <strong>₱ 50.00</strong>
+                    <p>₱ 16.667</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="send-section tight">
+              <div class="section-heading">
+                <h2>Recipients (3)</h2>
+              </div>
+              <div class="recipient-list compact">
+                <div class="recipient-card active">
+                  <div class="avatar">Y</div>
+                  <div>
+                    <p class="name">You</p>
+                    <p class="number">0917 456 7821</p>
+                  </div>
+                </div>
+                <div class="recipient-card active">
+                  <div class="avatar">J</div>
+                  <div>
+                    <p class="name">Juan</p>
+                    <p class="number">0927 103 5498</p>
+                  </div>
+                </div>
+                <div class="recipient-card">
+                  <div class="avatar">M</div>
+                  <div>
+                    <p class="name">Maria</p>
+                    <p class="number">0945 332 1076</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-banner caution">
+              <strong>Payment</strong>
+              <p>
+                Money will be sent from your GCash wallet. Check your balance.
+              </p>
+            </div>
+
+            <button
+              class="primary-button full-width"
+              data-action="send-money-submit"
+            >
+              Send ₱50.00
+            </button>
+          </div>
+
+          <div class="screen" id="instant-request-screen" aria-hidden="true">
+            <section class="instant-header">
+              <h1>Request Money</h1>
+              <p>Family Expenses</p>
+            </section>
+
+            <div class="send-section">
+              <div class="section-heading">
+                <h2>Request from</h2>
+                <button class="pill-button light">Select All</button>
+              </div>
+              <div class="recipient-list">
+                <div class="recipient-card active">
+                  <div class="avatar">Y</div>
+                  <div>
+                    <p class="name">You</p>
+                    <p class="number">0917 456 7821</p>
+                  </div>
+                </div>
+                <div class="recipient-card active">
+                  <div class="avatar">J</div>
+                  <div>
+                    <p class="name">Juan</p>
+                    <p class="number">0927 103 5498</p>
+                  </div>
+                </div>
+                <div class="recipient-card">
+                  <div class="avatar">M</div>
+                  <div>
+                    <p class="name">Maria</p>
+                    <p class="number">0939 885 2046</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="label" for="request-amount"
+                >Total amount to request</label
+              >
+              <div class="amount-input">
+                <span>₱</span>
+                <input type="number" id="request-amount" placeholder="0.00" />
+              </div>
+              <p class="label subtle">Quick amounts</p>
+              <div class="instant-quick-amounts" data-type="request">
+                <button class="quick-btn" data-amount="50">₱ 50</button>
+                <button class="quick-btn" data-amount="100">₱ 100</button>
+                <button class="quick-btn" data-amount="200">₱ 200</button>
+                <button class="quick-btn" data-amount="500">₱ 500</button>
+                <button class="quick-btn" data-amount="1000">₱ 1000</button>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="label" for="request-note"
+                >Add a note (optional)</label
+              >
+              <textarea
+                id="request-note"
+                placeholder="e.g., Jollibee lunch"
+              ></textarea>
+            </div>
+
+            <button
+              class="primary-button full-width"
+              data-action="request-money-continue"
+            >
+              Continue
+            </button>
+          </div>
+
+          <div class="screen" id="instant-request-summary" aria-hidden="true">
+            <section class="instant-header">
+              <h1>Request Money</h1>
+              <p>Family Expenses</p>
+            </section>
+
+            <div class="instant-summary-card">
+              <div class="summary-icon">
+                <span class="peso">₱</span>
+                <span class="count">3</span>
+              </div>
+              <div class="summary-details">
+                <div class="summary-row">
+                  <span>GCash</span>
+                  <strong>1,655.00</strong>
+                </div>
+                <div class="summary-row split">
+                  <span>Your about to request</span>
+                  <div>
+                    <span>Amount</span>
+                    <strong>190.00</strong>
+                  </div>
+                </div>
+                <div class="summary-row total">
+                  <div>
+                    <p>Total Amount to Pay</p>
+                    <p>Per Person</p>
+                  </div>
+                  <div>
+                    <strong>₱ 190.00</strong>
+                    <p>₱ 63.333</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="send-section tight">
+              <div class="section-heading">
+                <h2>Requesting from</h2>
+              </div>
+              <div class="recipient-list compact">
+                <div class="recipient-card active">
+                  <div class="avatar">Y</div>
+                  <div>
+                    <p class="name">You</p>
+                    <p class="number">0917 456 7821</p>
+                  </div>
+                </div>
+                <div class="recipient-card active">
+                  <div class="avatar">J</div>
+                  <div>
+                    <p class="name">Juan</p>
+                    <p class="number">0927 103 5498</p>
+                  </div>
+                </div>
+                <div class="recipient-card">
+                  <div class="avatar">M</div>
+                  <div>
+                    <p class="name">Maria</p>
+                    <p class="number">0939 885 2046</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-banner highlight">
+              <strong>Request</strong>
+              <p>Members will receive a notification to send money to your GCash.</p>
+            </div>
+
+            <button
+              class="primary-button full-width"
+              data-action="request-money-submit"
+            >
+              Send Request
+            </button>
+          </div>
+
+          <div class="screen" id="add-expense-screen" aria-hidden="true">
+            <section class="instant-header">
+              <h1>Add Expense</h1>
+              <p>Family Expenses</p>
+            </section>
+
+            <div class="form-block">
+              <label class="label" for="expense-title">What was it for?</label>
+              <input
+                type="text"
+                id="expense-title"
+                class="form-input"
+                placeholder="e.g., Jollibee lunch"
+              />
+            </div>
+
+            <div class="form-block">
+              <label class="label" for="expense-amount">Amount</label>
+              <div class="amount-input">
+                <span>₱</span>
+                <input
+                  type="number"
+                  id="expense-amount"
+                  placeholder="0.00"
+                />
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="label" for="expense-category">Category</label>
+              <textarea
+                id="expense-category"
+                class="form-textarea"
+                placeholder="Select or enter category"
+              ></textarea>
+            </div>
+
+            <div class="form-block">
+              <label class="label">Who paid?</label>
+              <div class="payer-list">
+                <div class="payer-card active" data-payer="you">
+                  <div class="avatar">Y</div>
+                  <div>
+                    <p class="name">You</p>
+                    <p class="number">0917 456 7821</p>
+                  </div>
+                </div>
+                <div class="payer-card" data-payer="juan">
+                  <div class="avatar">J</div>
+                  <div>
+                    <p class="name">Juan</p>
+                    <p class="number">0927 103 5498</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="label subtle">Quick suggestions</label>
+              <div class="suggestions-box"></div>
+            </div>
+
+            <button
+              class="primary-button full-width"
+              data-action="add-expense-continue"
+            >
+              Continue to Split
+            </button>
+          </div>
+
+          <div class="screen" id="split-expense-screen" aria-hidden="true">
+            <section class="instant-header">
+              <h1>Split Expense</h1>
+              <p id="split-expense-title">Jollibee Lunch</p>
+            </section>
+
+            <div class="total-amount-card">
+              <p class="total-label">TOTAL AMOUNT</p>
+              <p class="total-amount-value" id="split-total-amount">
+                ₱ 150.00
+              </p>
+            </div>
+
+            <div class="chibogpay-banner">
+              <strong>Split Ready!</strong>
+              <p>
+                Equal split suggested for food expense. Adjust if needed.
+              </p>
+            </div>
+
+            <div class="form-block">
+              <label class="label">How to split?</label>
+              <div class="split-options">
+                <button class="split-option active" data-split="equal">
+                  <span class="split-icon">☰</span>
+                  <span>Equal</span>
+                </button>
+                <button class="split-option" data-split="percent">
+                  <span class="split-icon">%</span>
+                  <span>Percent</span>
+                </button>
+                <button class="split-option" data-split="custom">
+                  <span class="split-icon">⚙</span>
+                  <span>Custom</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="label">Split between members</label>
+              <div class="split-members-list">
+                <div class="split-member-card" data-member="you">
+                  <div class="split-member-info">
+                    <div class="avatar">Y</div>
+                    <span class="member-name">You</span>
+                  </div>
+                  <div class="split-member-controls">
+                    <div class="split-input-wrapper equal-mode">
+                      <span class="member-amount" data-member="you">₱ 50.00</span>
+                    </div>
+                    <div class="split-input-wrapper percent-mode" style="display: none;">
+                      <input
+                        type="number"
+                        class="percent-input"
+                        data-member="you"
+                        placeholder="0"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                      />
+                      <span class="percent-symbol">%</span>
+                    </div>
+                    <div class="split-input-wrapper custom-mode" style="display: none;">
+                      <span class="currency-symbol">₱</span>
+                      <input
+                        type="number"
+                        class="custom-amount-input"
+                        data-member="you"
+                        placeholder="0.00"
+                        min="0"
+                        step="0.01"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div class="split-member-card" data-member="juan">
+                  <div class="split-member-info">
+                    <div class="avatar">J</div>
+                    <span class="member-name">Juan</span>
+                  </div>
+                  <div class="split-member-controls">
+                    <div class="split-input-wrapper equal-mode">
+                      <span class="member-amount" data-member="juan">₱ 50.00</span>
+                    </div>
+                    <div class="split-input-wrapper percent-mode" style="display: none;">
+                      <input
+                        type="number"
+                        class="percent-input"
+                        data-member="juan"
+                        placeholder="0"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                      />
+                      <span class="percent-symbol">%</span>
+                    </div>
+                    <div class="split-input-wrapper custom-mode" style="display: none;">
+                      <span class="currency-symbol">₱</span>
+                      <input
+                        type="number"
+                        class="custom-amount-input"
+                        data-member="juan"
+                        placeholder="0.00"
+                        min="0"
+                        step="0.01"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div class="split-member-card" data-member="maria">
+                  <div class="split-member-info">
+                    <div class="avatar">M</div>
+                    <span class="member-name">Maria</span>
+                  </div>
+                  <div class="split-member-controls">
+                    <div class="split-input-wrapper equal-mode">
+                      <span class="member-amount" data-member="maria">₱ 50.00</span>
+                    </div>
+                    <div class="split-input-wrapper percent-mode" style="display: none;">
+                      <input
+                        type="number"
+                        class="percent-input"
+                        data-member="maria"
+                        placeholder="0"
+                        min="0"
+                        max="100"
+                        step="0.01"
+                      />
+                      <span class="percent-symbol">%</span>
+                    </div>
+                    <div class="split-input-wrapper custom-mode" style="display: none;">
+                      <span class="currency-symbol">₱</span>
+                      <input
+                        type="number"
+                        class="custom-amount-input"
+                        data-member="maria"
+                        placeholder="0.00"
+                        min="0"
+                        step="0.01"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="split-summary" id="split-summary" style="display: none;">
+                <p class="split-total-label">Total: <span id="split-calculated-total">₱ 0.00</span></p>
+                <p class="split-remaining-label" id="split-remaining-label"></p>
+              </div>
+            </div>
+
+            <button
+              class="primary-button full-width"
+              data-action="split-expense-confirm"
+            >
+              Confirm
+            </button>
+          </div>
+
+          <div class="screen" id="settle-up-screen" aria-hidden="true">
+            <section class="instant-header">
+              <h1>Send Money</h1>
+              <p>Family Expenses</p>
+            </section>
+
+            <div class="send-section">
+              <div class="section-heading">
+                <h2>Send to</h2>
+              </div>
+              <div class="recipient-list">
+                <div class="recipient-card active" id="settle-recipient-card">
+                  <div class="avatar" id="settle-recipient-avatar">J</div>
+                  <div>
+                    <p class="name" id="settle-recipient-name">Juan</p>
+                    <p class="number" id="settle-recipient-phone">
+                      0927 103 5498
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="label" for="settle-amount">Total amount to send</label>
+              <div class="amount-input">
+                <span>₱</span>
+                <input
+                  type="number"
+                  id="settle-amount"
+                  placeholder="0.00"
+                  step="0.01"
+                />
+              </div>
+              <p class="label subtle">Quick amounts</p>
+              <div class="instant-quick-amounts">
+                <button class="quick-btn" data-amount="50">₱ 50</button>
+                <button class="quick-btn" data-amount="100">₱ 100</button>
+                <button class="quick-btn" data-amount="200">₱ 200</button>
+                <button class="quick-btn" data-amount="500">₱ 500</button>
+                <button class="quick-btn" data-amount="1000">₱ 1000</button>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="label" for="settle-note">Add a note (optional)</label>
+              <textarea
+                id="settle-note"
+                placeholder="e.g., Jollibee lunch"
+              ></textarea>
+            </div>
+
+            <button
+              class="primary-button full-width"
+              data-action="settle-up-continue"
+            >
+              Continue
+            </button>
+          </div>
+
+          <div class="screen" id="settle-up-confirm-screen" aria-hidden="true">
+            <section class="instant-header">
+              <h1>Send Money</h1>
+              <p>Family Expenses</p>
+            </section>
+
+            <div class="instant-summary-card">
+              <div class="summary-icon">
+                <span class="peso">₱</span>
+                <span class="count" id="settle-confirm-initial">J</span>
+              </div>
+              <div class="summary-details">
+                <div class="summary-row">
+                  <span>GCash</span>
+                  <strong>1,655.00</strong>
+                </div>
+                <div class="summary-row split">
+                  <span>Your about to send</span>
+                  <div>
+                    <span>Amount</span>
+                    <strong id="settle-confirm-amount">50.00</strong>
+                  </div>
+                </div>
+                <div class="summary-row total">
+                  <div>
+                    <p>Total Amount to Pay</p>
+                  </div>
+                  <div>
+                    <strong id="settle-confirm-total">₱ 50.00</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="send-section tight">
+              <div class="section-heading">
+                <h2 id="settle-confirm-recipient-name">Juan Cruz</h2>
+              </div>
+              <div class="recipient-list compact">
+                <div class="recipient-card active static">
+                  <div class="avatar" id="settle-confirm-avatar">J</div>
+                  <div>
+                    <p class="name" id="settle-confirm-name">Juan</p>
+                    <p class="number" id="settle-confirm-phone">
+                      +63 927 103 5498
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-banner caution">
+              <strong>Payment</strong>
+              <p>
+                Money will be sent from your Gcash wallet. Check your balance.
+              </p>
+            </div>
+
+            <button
+              class="primary-button full-width"
+              data-action="settle-up-submit"
+              id="settle-up-submit-btn"
+            >
+              Send ₱50.00
+            </button>
+          </div>
+
+          <div class="screen" id="create-group-type-screen" aria-hidden="true">
+            <div class="progress-indicator">
+              <div class="progress-step active"></div>
+              <div class="progress-step"></div>
+              <div class="progress-step"></div>
+              <div class="progress-step"></div>
+            </div>
+
+            <section class="create-header">
+              <h1>Create your group</h1>
+            </section>
+
+            <div class="group-type-cards">
+              <button class="group-type-card active" data-type="long-term">
+                <h3>Long-term</h3>
+                <p>Ideals for families and friends</p>
+              </button>
+              <button class="group-type-card" data-type="short-term">
+                <h3>Short-term</h3>
+                <p>Temporary shared wallet for quick bill splitting</p>
+              </button>
+            </div>
+
+            <div class="info-banner highlight">
+              <strong>Clue</strong>
+              <p>
+                Send money instantly to group members without creating an
+                expense.
+              </p>
+            </div>
+
+            <button
+              class="primary-button full-width"
+              data-action="create-group-type-next"
+            >
+              Next
+            </button>
+          </div>
+
+          <div class="screen" id="create-group-details-screen" aria-hidden="true">
+            <div class="progress-indicator">
+              <div class="progress-step active"></div>
+              <div class="progress-step active"></div>
+              <div class="progress-step"></div>
+              <div class="progress-step"></div>
+            </div>
+
+            <section class="create-header">
+              <h1>Group Details</h1>
+              <p class="subtext">Give your group a name and purpose.</p>
+            </section>
+
+            <div class="form-block">
+              <label class="label" for="group-icon">Group icon</label>
+              <div class="icon-upload-box" id="group-icon-box">
+                <span class="icon-placeholder">+</span>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="label" for="group-name">Group name</label>
+              <input
+                type="text"
+                id="group-name"
+                class="form-input"
+                placeholder="e.g., Family Expenses"
+              />
+            </div>
+
+            <div class="form-block">
+              <label class="label" for="group-purpose">Purpose</label>
+              <input
+                type="text"
+                id="group-purpose"
+                class="form-input"
+                placeholder="e.g., Boracay Summer Trip"
+              />
+            </div>
+
+            <button
+              class="primary-button full-width"
+              data-action="create-group-details-next"
+            >
+              Next
+            </button>
+          </div>
+
+          <div class="screen" id="create-group-members-screen" aria-hidden="true">
+            <div class="progress-indicator">
+              <div class="progress-step active"></div>
+              <div class="progress-step active"></div>
+              <div class="progress-step active"></div>
+              <div class="progress-step"></div>
+            </div>
+
+            <section class="create-header">
+              <h1>Add Members</h1>
+              <p class="subtext">Invite people via Gcash number</p>
+            </section>
+
+            <div class="form-block">
+              <div class="section-heading">
+                <h2 id="members-count-label">Members (1)</h2>
+              </div>
+              <div class="members-list" id="members-list">
+                <div class="member-card">
+                  <div class="avatar">Y</div>
+                  <div>
+                    <p class="name">You</p>
+                    <p class="number">0917 456 7821</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-block">
+              <label class="label" for="member-name">Name</label>
+              <input
+                type="text"
+                id="member-name"
+                class="form-input"
+                placeholder="e.g., Juan De La Cruz"
+              />
+            </div>
+
+            <div class="form-block">
+              <label class="label" for="member-number">Number</label>
+              <input
+                type="text"
+                id="member-number"
+                class="form-input"
+                placeholder="GCash Number (eg, 0998945909)"
+              />
+            </div>
+
+            <button
+              class="outline-button full-width"
+              data-action="add-member"
+              id="add-member-btn"
+            >
+              <span>Add Member</span>
+              <span class="add-icon">+</span>
+            </button>
+
+            <button
+              class="primary-button full-width"
+              data-action="create-group-confirm"
+            >
+              Confirm
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+

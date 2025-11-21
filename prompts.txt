@@ -1,0 +1,134 @@
+Of course. When working with AI to generate UI, specificity is everything. If you don't explicitly state a font size, color hex code, or padding in pixels, the AI will guess—and usually guess wrong.
+Here is the Ultra-Detailed Sequential Prompting Strategy.
+I have broken this down into 4 distinct Copy-Paste Prompts. Each prompt builds upon the last.
+
+🛠️ Prompt 1: The "Mobile Chassis" & Design System
+
+Goal: Force the AI to build the phone frame and set up the CSS variables so everything looks like GCash from the start. Do not skip this.
+Copy & Paste this:
+I need you to act as a Senior Frontend Developer. We are building a high-fidelity prototype for "GCash Groups" inside a single HTML file.
+STEP 1: SETUP THE ENVIRONMENT
+1. The Mobile Container (Strict Constraints)
+Create a main wrapper div centered on the screen with these exact properties:
+width: 375px (iPhone SE standard) or 390px (iPhone 13).
+height: 844px.
+background-color: #F8F9FA (Light Gray app background).
+border-radius: 40px.
+border: 12px solid #121212 (Simulating the phone bezel).
+box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5).
+overflow: hidden (Content scrolls inside this frame).
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif.
+2. The Design System (CSS Variables)
+Define these root variables immediately:
+--color-primary: #007CEE (GCash Blue)
+--color-primary-dark: #005FB8
+--color-secondary: #001F5B (Dark Blue Text)
+--color-success: #00B14F (Green)
+--color-chibog-orange: #FF8800 (Food/GGroups Accent)
+--color-warning-bg: #FFF9D6 (Yellow Warning BG)
+--color-text-main: #1F2937
+--color-text-muted: #6B7280
+--radius-card: 16px
+--radius-btn: 100px
+3. The Universal Header
+Inside the mobile container, create a Sticky Header (position: sticky; top: 0; z-index: 50):
+Height: 60px (plus padding for status bar).
+Background: var(--color-primary).
+Content:
+Left: A white 'Back Arrow' icon (use SVG).
+Center: Text "GCash Groups" (color: white; font-weight: 600; font-size: 16px).
+Top padding: 44px (to simulate the notch area).
+TASK: Output the full HTML structure with embedded CSS for this empty mobile chassis only. Do not add body content yet.
+
+🏠 Prompt 2: The Dashboard (Landing Page)
+
+Goal: Replicate the first screenshot (Dashboard) with the "Total Balance" card and the list of groups.
+Copy & Paste this:
+STEP 2: THE DASHBOARD CONTENT
+Now, inside the mobile container (below the header), render the Landing Page.
+1. The Blue Hero Section
+Create a container with background-color: var(--color-primary) that curves at the bottom (border-bottom-left-radius: 24px; border-bottom-right-radius: 24px).
+Padding: 20px.
+Content:
+Label: "TOTAL GROUP BALANCE" (White, opacity 0.8, 11px, uppercase).
+Amount: "₱ 45,000.00" (White, Bold, 32px, margin-top: 4px).
+Action Button: A small pill button on the right floating above: background: white, color: var(--color-primary), text "+ Create Group", font-size: 12px, padding: 8px 16px.
+2. Summary Cards (Floating)
+Create a grid with 2 columns that overlaps the blue hero section slightly (negative top margin).
+Card Style: background: white, border-radius: 12px, padding: 16px, box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1).
+Left Card: Icon "Active Groups" (Blue) + Text "3" (Large Bold).
+Right Card: Icon "This Month" (Green) + Text "₱ 8,000.00".
+3. "Your Groups" List
+Header: "Your Groups" (font-size: 18px, font-weight: 700, color: var(--color-secondary), margin: 24px 20px 12px).
+The Group Card (Barkada Trip):
+Container: background: white, margin: 0 20px, padding: 16px, border-radius: 16px, box-shadow: 0 2px 4px rgba(0,0,0,0.05).
+Top Row:
+Icon: Suitcase (SVG) inside a light blue circle (40x40px).
+Text: "Barkada Trip" (Bold, 16px) and subtitle "Boracay Summer Trip" (Grey, 12px).
+Right Arrow Icon (Grey).
+Divider: A dashed line separator.
+Bottom Row:
+Left: Stack of 4 small circular avatars (border: 2px solid white).
+Right: "Total Balance" label (small) and "₱ 45,000.00" (Blue, Bold).
+TASK: Generate the HTML/CSS for this specific dashboard view.
+
+🏖️ Prompt 3: The Group Detail View (Barkada Trip)
+
+Goal: Replicate the middle screenshot. The tabs and the specific expense card.
+Copy & Paste this:
+STEP 3: THE GROUP DETAILS VIEW
+Now, I want to simulate the user clicking the "Barkada Trip" card. Replace the Dashboard content with this Group Detail View.
+1. Hero Header (White)
+Background: White. Padding: 20px.
+Top Row: Title "Barkada Trip" (24px Bold) with a large Blue Suitcase Icon floating on the right.
+Balance Block: A blue rounded container (background: var(--color-primary-dark), border-radius: 12px, padding: 16px, color: white).
+Top Text: "Total Group Balance ₱ 45,000.00".
+Bottom Text: "Your share ₱ 8,000.00" (Light blue text).
+2. The Tabs
+Below the header, add a Tab Bar.
+Tab 1: "Expenses" (Active state: Text color Blue, Border-bottom 3px solid Blue).
+Tab 2: "Members" (Inactive state: Text grey).
+3. Expense List Item
+Create a card: margin: 16px 20px, padding: 16px, background: white, border-radius: 12px.
+Layout: Flexbox row.
+Left: Icon (Receipt) in light blue square (48x48px).
+Middle: Title "Van Rental" (Bold), Badge "Transportation" (Blue bg, tiny text), Subtext "Paid by Juan Cruz".
+Right: Amount "₱ 8,000.00" (Top), Date "Nov 3" (Below).
+Footer of Card: A light grey section at the bottom of the card showing: "You owe ₱200.00" (Red Text) and a button "Settle up" (Light Red Background, Red Text, Small).
+4. Sticky Footer (Crucial)
+Position: fixed, bottom: 20px, left: 20px, right: 20px.
+Buttons: Stacked vertically.
+Button 1: "Add Expense" (White background, Blue Border, Blue Text, height: 48px, border-radius: 24px).
+Button 2: "Instant Payment" (Blue Background, White Text, height: 48px, border-radius: 24px, margin-top: 10px, box-shadow: 0 4px 10px rgba(0, 124, 238, 0.3)).
+TASK: Generate the code for this view. Ensure the sticky footer sits correctly inside the mobile frame.
+
+🍔 Prompt 4: The "GGroups" Split (Add Expense)
+
+Goal: Replicate the "Split Expense" screen (Image 3 & 4) with the specific Orange branding.
+Copy & Paste this:
+STEP 4: THE GGroups SPLIT FLOW
+Finally, simulate the user clicking "Add Expense". Render the Split Expense Screen.
+1. The Header & Total
+Change Header Title to: "Split Expense".
+Amount Display: A large blue banner at the top. Text "TOTAL AMOUNT" (small) and "₱ 150.00" (Large, 40px).
+2. The GGroups Alert (The "Why")
+Insert a specific alert box below the blue banner.
+Style: background-color: var(--color-warning-bg), border: 1px solid var(--color-chibog-orange), border-radius: 8px, padding: 12px, margin: 16px 20px.
+Content:
+Headline: "GGroups Split Ready!" (color: var(--color-chibog-orange), font-weight: bold).
+Body: "Equal split suggested for food expense. Adjust if needed." (font-size: 12px).
+3. Split Controller
+Label: "How to split?".
+Toggle Group: 3 distinct square buttons in a row.
+[=] Equal (Active: Blue border, Blue text).
+[%] Percent (Inactive: Grey border).
+[Custom] Custom (Inactive: Grey border).
+4. The Member List (The Split)
+Header: "Split between members".
+List Item (Repeater):
+Row 1 (You): Avatar (Left), Name "You", Input Field on right displaying "₱ 50.00".
+Row 2 (Juan): Avatar (Left), Name "Juan", Input Field on right displaying "₱ 50.00".
+Row 3 (Maria): Avatar (Left), Name "Maria", Input Field on right displaying "₱ 50.00".
+5. Footer Action
+Sticky Button at bottom: "Confirm Split" (Full width, Blue, Height 50px, Rounded).
+TASK: Generate this specific form view. Focus heavily on the GGroups alert box styling.
